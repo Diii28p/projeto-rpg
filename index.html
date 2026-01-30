@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City of Hope</title>
+  <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+
+  <div id="container">
+    <div id="area-foto">
+      <div class="moldura">
+        <img src="imagens/borda-foto.png">
+      </div>
+
+      <div>
+        <form id="forms">
+          <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome"/>
+          </div>
+
+          <div>
+            <label for="idade">Idade:</label>
+            <input type="text" id="idade"/>
+          </div>
+
+          <div>
+            <label for="apelido">Apelido:</label>
+            <input type="text" id="apelido"/>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const campos = document.querySelectorAll('#forms input');
+
+    campos.forEach(campo => {
+      const valorSalvo = localStorage.getItem(campo.id);
+      if (valorSalvo) {
+        campo.value = valorSalvo;
+      }
+
+      campo.addEventListener('input', () => {
+        localStorage.setItem(campo.id, campo.value);
+      });
+    });
+  </script>
+
+</body>
+</html>
